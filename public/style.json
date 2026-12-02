@@ -1,0 +1,42 @@
+[
+	{
+		"styleId": "charging-station",
+		"rules": [
+			{
+				"style": {
+					"type": "circle",
+					"circleRadius": 4,
+					"circleFillColor": [11, 42, 74, 0.85],
+					"circleStrokeColor": [255, 255, 255, 1],
+					"circleStrokeWidth": 1
+				}
+			}
+		]
+	},
+	{
+		"styleId": "citizen-report",
+		"rules": [
+			{
+				"style": {
+					"type": "circle",
+					"circleRadius": 4,
+					"circleFillColor": [94, 37, 120, 0.85],
+					"circleStrokeColor": [255, 255, 255, 1],
+					"circleStrokeWidth": 1
+				}
+			}
+		]
+	},
+	{
+		"styleId": "hamburg-border",
+		"rules": [
+			{
+				"style": {
+					"polygonStrokeColor": [11, 42, 74, 1],
+					"polygonStrokeWidth": 2,
+					"polygonFillColor": [0, 0, 0, 0]
+				}
+			}
+		]
+	}
+]

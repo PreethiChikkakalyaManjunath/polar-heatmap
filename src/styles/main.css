@@ -1,0 +1,299 @@
+/* ---------- Design tokens ---------- */
+
+:root {
+	color-scheme: light dark;
+
+	--color-background: #f5f7fa;
+	--color-surface: #ffffff;
+	--color-text: #14202e;
+	--color-text-muted: #45556a;
+	--color-border: #d3dae3;
+	--color-brand: #0b2a4a;
+	--color-on-brand: #ffffff;
+	--color-link: #0b5cad;
+	--color-focus: #b35c00;
+	--color-few: #1f5f8f;
+	--color-many: #b3151a;
+
+	--heatmap-gradient: linear-gradient(to right, #2c7bb6, #abd9e9, #ffffbf, #fdae61, #d7191c);
+
+	--font-family: 'Fira Sans', system-ui, sans-serif;
+	--radius: 0.75rem;
+	--space-xs: 0.25rem;
+	--space-s: 0.5rem;
+	--space-m: 1rem;
+	--space-l: 1.5rem;
+	--space-xl: clamp(1.5rem, 4vw, 3rem);
+	--content-width: 90rem;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--color-background: #0f1720;
+		--color-surface: #17212c;
+		--color-text: #e8edf3;
+		--color-text-muted: #b2bfcd;
+		--color-border: #2f3d4c;
+		--color-brand: #091d33;
+		--color-link: #8cc4ff;
+		--color-focus: #ffb35c;
+		--color-few: #8cc4ff;
+		--color-many: #ff8a80;
+	}
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--color-background);
+	color: var(--color-text);
+	font-family: var(--font-family);
+	font-size: 1rem;
+	line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+	line-height: 1.2;
+}
+
+a {
+	color: var(--color-link);
+	text-underline-offset: 0.15em;
+}
+
+a:hover {
+	text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+	outline: 3px solid var(--color-focus);
+	outline-offset: 2px;
+}
+
+kbd {
+	padding: 0 0.3em;
+	border: 1px solid var(--color-border);
+	border-bottom-width: 2px;
+	border-radius: 0.25rem;
+	background: var(--color-surface);
+	font-family: inherit;
+	font-size: 0.9em;
+}
+
+.visually-hidden {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+.skip-link {
+	position: absolute;
+	top: var(--space-s);
+	left: var(--space-s);
+	z-index: 10;
+	padding: var(--space-s) var(--space-m);
+	border-radius: var(--radius);
+	background: var(--color-surface);
+	color: var(--color-link);
+	font-weight: 600;
+	transform: translateY(-200%);
+}
+
+.skip-link:focus {
+	transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.skip-link {
+		transition: transform 0.15s ease-out;
+	}
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+	background: var(--color-brand);
+	color: var(--color-on-brand);
+}
+
+.site-header__inner {
+	max-width: var(--content-width);
+	margin: 0 auto;
+	padding: var(--space-xl) clamp(1rem, 3vw, 2rem) var(--space-l);
+}
+
+.site-header h1 {
+	margin: 0 0 var(--space-s);
+	font-size: clamp(1.75rem, 1.2rem + 2.5vw, 3rem);
+}
+
+.site-header a {
+	color: inherit;
+}
+
+.eyebrow {
+	margin: 0 0 var(--space-xs);
+	font-size: 0.875rem;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	opacity: 0.9;
+}
+
+.lead {
+	max-width: 52rem;
+	margin: 0;
+	font-size: clamp(1rem, 0.95rem + 0.4vw, 1.25rem);
+}
+
+.lead .few,
+.lead .many {
+	padding: 0 0.3em;
+	border-radius: 0.25rem;
+	color: #14202e;
+	font-weight: 600;
+}
+
+.lead .few {
+	background: #abd9e9;
+}
+
+.lead .many {
+	background: #fdae61;
+}
+
+/* ---------- Layout ---------- */
+
+.layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-l);
+	max-width: var(--content-width);
+	margin: 0 auto;
+	padding: var(--space-l) clamp(1rem, 3vw, 2rem);
+}
+
+@media (min-width: 64rem) {
+	.layout {
+		grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
+		align-items: start;
+	}
+}
+
+.map-section:focus {
+	outline: none;
+}
+
+/* ---------- Map ---------- */
+
+polar-map.heatmap-map {
+	display: block;
+	width: 100%;
+	height: min(75vh, 48rem);
+	min-height: 24rem;
+	overflow: hidden;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	background: var(--color-surface);
+}
+
+/* Phones in landscape orientation: use (almost) the full viewport height for the map. */
+@media (orientation: landscape) and (max-height: 32rem) {
+	polar-map.heatmap-map {
+		height: calc(100vh - 2 * var(--space-m));
+		height: calc(100dvh - 2 * var(--space-m));
+		min-height: 16rem;
+	}
+}
+
+.map-hint {
+	margin: var(--space-s) 0 0;
+	color: var(--color-text-muted);
+	font-size: 0.9375rem;
+}
+
+/* ---------- Info panel ---------- */
+
+.info {
+	padding: var(--space-l);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	background: var(--color-surface);
+}
+
+.info h2 {
+	margin-top: 0;
+	font-size: 1.375rem;
+}
+
+.info h3 {
+	margin: var(--space-l) 0 var(--space-s);
+	font-size: 1.125rem;
+}
+
+.legend {
+	margin-bottom: var(--space-m);
+}
+
+.legend__ramp {
+	height: 0.875rem;
+	border-radius: 0.25rem;
+	background: var(--heatmap-gradient);
+}
+
+.legend__labels {
+	display: flex;
+	justify-content: space-between;
+	color: var(--color-text-muted);
+	font-size: 0.875rem;
+}
+
+.sources {
+	display: grid;
+	gap: var(--space-s);
+	margin: 0;
+}
+
+.sources dt {
+	font-weight: 600;
+}
+
+.sources dd {
+	margin: 0;
+	color: var(--color-text-muted);
+}
+
+.small {
+	color: var(--color-text-muted);
+	font-size: 0.875rem;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+	max-width: var(--content-width);
+	margin: 0 auto;
+	padding: 0 clamp(1rem, 3vw, 2rem) var(--space-xl);
+	color: var(--color-text-muted);
+	font-size: 0.875rem;
+}
