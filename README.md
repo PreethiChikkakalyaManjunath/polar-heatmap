@@ -1,6 +1,6 @@
 # POLAR Heatmap Plugin
 
-[![CI](https://github.com/USERNAME/polar-heatmap/actions/workflows/ci.yml/badge.svg)](https://github.com/USERNAME/polar-heatmap/actions/workflows/ci.yml)
+[![CI](https://github.com/PreethiChikkakalyaManjunath/polar-heatmap/actions/workflows/ci.yml/badge.svg)](https://github.com/PreethiChikkakalyaManjunath/polar-heatmap/actions/workflows/ci.yml)
 
 A custom plugin for the map client [POLAR](https://github.com/Dataport/polar) (`@polar/polar`) that renders a
 **coloured heatmap** of a configurable vector layer: **blue** where there are few features, **red** where there
@@ -10,7 +10,7 @@ as "many" – are configurable, in the code and by the user at runtime.
 The demo application "Where does Hamburg charge?" uses the plugin to show the density of public charging
 stations for electric vehicles in Hamburg.
 
-**Live demo:** <https://USERNAME.github.io/polar-heatmap/> (deployed by the CI pipeline, see below)
+**Live demo:** <https://PreethiChikkakalyaManjunath.github.io/polar-heatmap/> (deployed by the CI pipeline, see below)
 
 ![Desktop view: heatmap of charging stations with the heatmap panel](docs/screenshot-desktop.png)
 
