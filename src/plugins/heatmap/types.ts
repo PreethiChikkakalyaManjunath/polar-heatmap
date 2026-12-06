@@ -120,6 +120,6 @@ export interface SelectableLayer {
 }
 
 /**
- * Qualitative classification of a density relative to the threshold.
+ * Qualitative classification of a density relative to both thresholds.
  */
 export type DensityLevel = 'few' | 'many' | 'moderate' | 'none'

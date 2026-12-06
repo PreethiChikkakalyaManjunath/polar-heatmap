@@ -16,16 +16,24 @@ export const heatmapIcon: Icon = 'kern-icon--brightness-medium'
  * Creates the heatmap plugin for POLAR.
  *
  * The plugin renders a density heatmap (blue = few features, red = many features)
- * for a configurable vector layer. The threshold from which a location counts as
- * "many" is configurable as well and can be changed by the user at runtime.
+ * for a configurable vector layer. Two thresholds define up to which density a
+ * location counts as "few" and from which density it counts as "many"; both are
+ * configurable and can be changed by the user at runtime.
  *
  * @example
  * ```ts
- * addPlugin(map, pluginHeatmap({ layerId: 'chargingStations', threshold: 10, radius: 500 }))
+ * addPlugins(map, [
+ * 	pluginHeatmap({
+ * 		layerId: 'chargingStations',
+ * 		fewThreshold: 2,
+ * 		manyThreshold: 10,
+ * 		radius: 500,
+ * 	}),
+ * ])
  * ```
  *
  * @param options - Plugin configuration, see {@link HeatmapPluginOptions}.
- * @returns Plugin for use with POLAR's `addPlugin`.
+ * @returns Plugin for use with POLAR's `addPlugins`.
  */
 export default function pluginHeatmap (options: HeatmapPluginOptions): PluginContainer {
 	return {
