@@ -1,0 +1,49 @@
+# Same pipeline for GitLab (e.g. gitlab.iue.haw-kiel.de): checks, tests, Lighthouse and
+# deployment of the demo to GitLab Pages (if Pages is enabled on the GitLab instance).
+stages:
+  - test
+  - deploy
+
+variables:
+  npm_config_cache: "$CI_PROJECT_DIR/.npm"
+
+check:
+  stage: test
+  image: node:24-bookworm
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - .npm/
+  script:
+    - npm ci
+    - npm run lint
+    - npm run typecheck
+    - npm test
+    - npx vite build
+    - npx playwright install --with-deps chromium
+    - npm run test:e2e
+    - export CHROME_PATH="$(node -e "console.log(require('@playwright/test').chromium.executablePath())")"
+    - npx --yes @lhci/cli@0.16 autorun
+    - npx --yes @lhci/cli@0.16 autorun --collect.settings.preset=desktop --upload.outputDir=lighthouse-reports/desktop
+  artifacts:
+    when: always
+    expire_in: 1 week
+    paths:
+      - dist/
+      - playwright-report/
+      - lighthouse-reports/
+
+pages:
+  stage: deploy
+  image: alpine:latest
+  needs:
+    - check
+  script:
+    - mv dist public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
