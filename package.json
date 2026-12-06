@@ -2,7 +2,8 @@
 	"name": "polar-heatmap",
 	"version": "1.0.0",
 	"private": true,
-	"license": "EUPL-1.2",
+	"license": "MIT",
+	"author": "Preethi Chikkakalya Manjunath",
 	"description": "Heatmap plugin for the POLAR map client (@polar/polar) with a Vue demo application showing EV charging stations in Hamburg.",
 	"type": "module",
 	"engines": {

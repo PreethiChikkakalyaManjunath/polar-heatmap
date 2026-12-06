@@ -19,7 +19,7 @@ shows the real data of the City of Hamburg on top of basemap.de.</sub>
 
 ## Topic
 
-Project for the course *Geo Web Applications*: write a custom plugin for POLAR that provides a coloured
+Project by **Preethi Chikkakalya Manjunath** for the course *Geo Web Applications*: write a custom plugin for POLAR that provides a coloured
 heatmap (blue = few features, red = many features) for a configurable layer, with configurable thresholds
 for "few" and "many", and demonstrate it in a suitable application.
 
@@ -258,7 +258,10 @@ The remaining blocking time on mobile is POLAR's (and OpenLayers') initialisatio
 - When zoomed out very far, a minimum kernel size of 3 px keeps single features visible.
 - The citizen reports are a 3.4 MB GeoJSON file; it is only loaded when that layer is chosen.
 
-## Licences
+## Author and licence
 
-This project is licensed under the [EUPL-1.2](LICENSE), like POLAR. OpenLayers is licensed under the
-BSD-2-Clause licence, Fira Sans under the SIL Open Font Licence. The data belong to the providers listed above.
+© 2026 Preethi Chikkakalya Manjunath. This project is licensed under the [MIT licence](LICENSE).
+
+Libraries and data keep their own licences: POLAR (EUPL-1.2), OpenLayers (BSD-2-Clause) and Fira Sans
+(SIL Open Font Licence). The map data belong to the providers listed under "Demo application"; their
+licences require naming them as the source.

@@ -106,7 +106,8 @@
 
 	<footer class="site-footer">
 		<p>
-			Built with <a href="https://github.com/Dataport/polar">POLAR</a>,
+			&copy; 2026 Preethi Chikkakalya Manjunath &middot; Built with
+			<a href="https://github.com/Dataport/polar">POLAR</a>,
 			<a href="https://openlayers.org/">OpenLayers</a> and
 			<a href="https://vuejs.org/">Vue.js</a>.
 		</p>
