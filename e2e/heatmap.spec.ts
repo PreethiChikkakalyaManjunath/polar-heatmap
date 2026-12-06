@@ -81,8 +81,10 @@ test('uses landmarks and a logical heading structure', async ({ page }) => {
 	await expect(page.getByRole('main')).toBeVisible()
 	await expect(page.getByRole('contentinfo')).toBeVisible()
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Where does Hamburg charge?')
-	await expect(page.getByRole('heading', { level: 2, name: 'Heatmap', exact: true })).toBeVisible()
-	await expect(page.getByRole('heading', { level: 3, name: 'Current map view' })).toBeVisible()
+	// The panel sits inside the map section ("Interactive map", h2), so its headings start at h3.
+	await expect(page.getByRole('heading', { level: 3, name: 'Heatmap', exact: true })).toBeVisible()
+	await expect(page.getByRole('heading', { level: 4, name: 'Current map view' })).toBeVisible()
+	await expect(page.getByRole('group', { name: 'Thresholds' })).toBeVisible()
 })
 
 test('colours dense areas red and sparse areas blue', async ({ page }) => {

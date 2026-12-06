@@ -211,7 +211,7 @@ Invalid values are replaced by their defaults or clamped; if `fewThreshold` is n
 
 | Requirement | Implementation |
 | --- | --- |
-| Semantic HTML, tabs, consistent self-closing tags | `header`, `main`, `section`, `aside`, `article`, `figure`, `dl`, `details`, `footer`, headings in the panel; enforced by ESLint (`vue/html-indent`, `vue/html-self-closing`, `@html-eslint`) and `.editorconfig` |
+| Semantic HTML, tabs, consistent self-closing tags | `header`, `main`, `section`, `aside`, `figure`, `fieldset`/`legend`, `dl`, `details`, `footer`, nested headings (h1–h4); enforced by ESLint (`vue/html-indent`, `vue/html-self-closing`, `@html-eslint`) and `.editorconfig` |
 | Responsive design, CSS over JavaScript | CSS grid and media queries for phone portrait/landscape and desktop, `<details>` instead of a scripted toggle, `prefers-color-scheme`, `prefers-reduced-motion`; tested automatically on three viewports |
 | Typed TypeScript, no `any` | `strict` + `noUncheckedIndexedAccess`; `@typescript-eslint/no-explicit-any` and `strictTypeChecked`; typed translations |
 | Git, public repository | this repository |
@@ -231,9 +231,9 @@ Invalid values are replaced by their defaults or clamped; if `fewThreshold` is n
   "More options" → attributions → page links. Inside the map, the arrow keys pan and `+` / `-` zoom. Sliders
   change with the arrow keys, `Page Up` / `Page Down`, `Home` and `End`.
 - **Screen reader** (NVDA on Windows, VoiceOver on macOS with `Cmd` + `F5`, Orca on Linux): the panel is
-  announced as article "Heatmap" with a heading; the sliders are read as e.g. "Red ("many") from, slider,
-  10 within 500 m"; after changing a slider or moving the map, the screen reader reads
-  "Heatmap updated: … features in view, densest spot … within 500 m (many)".
+  announced as region "Heatmap" with a heading, both threshold sliders as group "Thresholds"; the sliders
+  are read as e.g. "Red ("many") from, slider, 10 within 500 m"; after changing a slider or moving the map,
+  the screen reader reads "Heatmap updated: … features in view, densest spot … within 500 m (many)".
 
 ## Performance
 

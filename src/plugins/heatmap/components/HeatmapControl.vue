@@ -1,16 +1,16 @@
 <template>
-	<article
+	<section
 		class="kern-card kern-card--small polar-plugin-heatmap"
 		:aria-labelledby="ids.title"
 		tabindex="-1"
 	>
 		<div class="kern-card__container polar-plugin-heatmap__container">
-			<h2
+			<h3
 				:id="ids.title"
 				class="kern-title polar-plugin-heatmap__title"
 			>
 				{{ t(($) => $.title) }}
-			</h2>
+			</h3>
 
 			<p
 				v-if="!layerId"
@@ -83,59 +83,64 @@
 				</button>
 			</div>
 
-			<div class="polar-plugin-heatmap__slider">
-				<label
-					class="kern-label"
-					:for="ids.fewThreshold"
-				>
-					{{ t(($) => $.fewThreshold) }}
-				</label>
-				<div class="polar-plugin-heatmap__slider-row">
-					<input
-						:id="ids.fewThreshold"
-						v-model.number="fewThreshold"
-						type="range"
-						:min="thresholdRange[0]"
-						:max="thresholdRange[1]"
-						step="1"
-						:aria-valuetext="thresholdText(fewThreshold)"
-						:aria-describedby="ids.legendDescription"
-					/>
-					<span
-						class="kern-body polar-plugin-heatmap__value"
-						aria-hidden="true"
+			<fieldset class="polar-plugin-heatmap__fieldset">
+				<legend class="kern-label polar-plugin-heatmap__fieldset-legend">
+					{{ t(($) => $.thresholds) }}
+				</legend>
+				<div class="polar-plugin-heatmap__slider">
+					<label
+						class="kern-label"
+						:for="ids.fewThreshold"
 					>
-						{{ formatNumber(fewThreshold) }}
-					</span>
+						{{ t(($) => $.fewThreshold) }}
+					</label>
+					<div class="polar-plugin-heatmap__slider-row">
+						<input
+							:id="ids.fewThreshold"
+							v-model.number="fewThreshold"
+							type="range"
+							:min="thresholdRange[0]"
+							:max="thresholdRange[1]"
+							step="1"
+							:aria-valuetext="thresholdText(fewThreshold)"
+							:aria-describedby="ids.legendDescription"
+						/>
+						<span
+							class="kern-body polar-plugin-heatmap__value"
+							aria-hidden="true"
+						>
+							{{ formatNumber(fewThreshold) }}
+						</span>
+					</div>
 				</div>
-			</div>
 
-			<div class="polar-plugin-heatmap__slider">
-				<label
-					class="kern-label"
-					:for="ids.manyThreshold"
-				>
-					{{ t(($) => $.manyThreshold) }}
-				</label>
-				<div class="polar-plugin-heatmap__slider-row">
-					<input
-						:id="ids.manyThreshold"
-						v-model.number="manyThreshold"
-						type="range"
-						:min="thresholdRange[0]"
-						:max="thresholdRange[1]"
-						step="1"
-						:aria-valuetext="thresholdText(manyThreshold)"
-						:aria-describedby="ids.legendDescription"
-					/>
-					<span
-						class="kern-body polar-plugin-heatmap__value"
-						aria-hidden="true"
+				<div class="polar-plugin-heatmap__slider">
+					<label
+						class="kern-label"
+						:for="ids.manyThreshold"
 					>
-						{{ formatNumber(manyThreshold) }}
-					</span>
+						{{ t(($) => $.manyThreshold) }}
+					</label>
+					<div class="polar-plugin-heatmap__slider-row">
+						<input
+							:id="ids.manyThreshold"
+							v-model.number="manyThreshold"
+							type="range"
+							:min="thresholdRange[0]"
+							:max="thresholdRange[1]"
+							step="1"
+							:aria-valuetext="thresholdText(manyThreshold)"
+							:aria-describedby="ids.legendDescription"
+						/>
+						<span
+							class="kern-body polar-plugin-heatmap__value"
+							aria-hidden="true"
+						>
+							{{ formatNumber(manyThreshold) }}
+						</span>
+					</div>
 				</div>
-			</div>
+			</fieldset>
 
 			<div class="polar-plugin-heatmap__slider">
 				<label
@@ -200,12 +205,12 @@
 				class="polar-plugin-heatmap__statistics"
 				:aria-labelledby="ids.statistics"
 			>
-				<h3
+				<h4
 					:id="ids.statistics"
 					class="kern-label"
 				>
 					{{ t(($) => $.statistics) }}
-				</h3>
+				</h4>
 				<dl class="kern-body kern-body--small">
 					<div>
 						<dt>{{ t(($) => $.featuresInView) }}</dt>
@@ -282,7 +287,7 @@
 				{{ announcement }}
 			</p>
 		</div>
-	</article>
+	</section>
 </template>
 
 <script setup lang="ts">
@@ -422,6 +427,22 @@ onBeforeUnmount(() => {
 	margin: 0;
 }
 
+/* Groups both threshold sliders for screen readers, without a visible frame. */
+.polar-plugin-heatmap__fieldset {
+	display: flex;
+	flex-direction: column;
+	gap: var(--kern-metric-space-small);
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.polar-plugin-heatmap__fieldset-legend {
+	margin-bottom: var(--kern-metric-space-small);
+	padding: 0;
+}
+
 /*
  * Phones in portrait orientation: the panel covers only about the upper half of the map,
  * so that the effect of the sliders can be seen while adjusting them. POLAR's icon menu sets
@@ -510,7 +531,7 @@ onBeforeUnmount(() => {
 	padding-top: var(--kern-metric-space-small);
 	border-top: 1px solid var(--kern-color-layout-border);
 
-	h3 {
+	h4 {
 		margin: 0;
 	}
 

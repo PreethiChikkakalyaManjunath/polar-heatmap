@@ -41,11 +41,14 @@ afterEach(() => {
 })
 
 describe('HeatmapControl', () => {
-	it('structures the panel with headings', () => {
+	it('structures the panel with a region, headings and a group for the thresholds', () => {
 		const { wrapper } = mountControl()
 
-		expect(wrapper.get('h2').text()).toBe('Heatmap')
-		expect(wrapper.get('h3').text()).toBe('Current map view')
+		expect(wrapper.get('section').attributes('aria-labelledby')).toBe(wrapper.get('h3').attributes('id'))
+		expect(wrapper.get('h3').text()).toBe('Heatmap')
+		expect(wrapper.get('h4').text()).toBe('Current map view')
+		expect(wrapper.get('fieldset legend').text()).toBe('Thresholds')
+		expect(wrapper.findAll('fieldset input[type="range"]')).toHaveLength(2)
 	})
 
 	it('labels every form control', () => {
