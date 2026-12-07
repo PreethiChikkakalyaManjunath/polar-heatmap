@@ -235,6 +235,19 @@ Invalid values are replaced by their defaults or clamped; if `fewThreshold` is n
   are read as e.g. "Red ("many") from, slider, 10 within 500 m"; after changing a slider or moving the map,
   the screen reader reads "Heatmap updated: … features in view, densest spot … within 500 m (many)".
 
+### Manual test log
+
+Tests carried out by hand on the live demo (<https://preethichikkakalyamanjunath.github.io/polar-heatmap/>).
+
+| Date | Device | Browser | Assistive technology | What was tested | Result |
+| --- | --- | --- | --- | --- | --- |
+| YYYY-MM-DD | MacBook (macOS …) | Chrome … | – | Layout, all panel controls, switching the data layer and the basemap | … |
+| YYYY-MM-DD | MacBook (macOS …) | Chrome … | Keyboard only | Skip link, panning and zooming the map, all panel controls, visible focus | … |
+| YYYY-MM-DD | MacBook (macOS …) | Safari … | VoiceOver | Labels and values of all controls, group "Thresholds", "Heatmap updated" announcement | … |
+| YYYY-MM-DD | iPhone … (iOS …) | Safari | – | Portrait and landscape layout, opening the panel, sliders by touch | … |
+| YYYY-MM-DD | iPhone … (iOS …) | Safari | VoiceOver | Panel controls with swipe gestures, adjusting a slider, announcement | … |
+| YYYY-MM-DD | MacBook (macOS …) | Chrome … (Lighthouse) | – | Accessibility score of the live demo, mode "Mobile" and "Desktop" | … |
+
 ## Performance
 
 Measured with Lighthouse 13 (simulated throttling) before and after the optimisations described above:
