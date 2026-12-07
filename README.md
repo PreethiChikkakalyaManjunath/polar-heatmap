@@ -12,10 +12,13 @@ stations for electric vehicles in Hamburg.
 
 **Live demo:** <https://PreethiChikkakalyaManjunath.github.io/polar-heatmap/> (deployed by the CI pipeline, see below)
 
-![Desktop view: heatmap of charging stations with the heatmap panel](docs/screenshot-desktop.png)
+![Live demo on a laptop: heatmap of the charging stations on the basemap.de WMS](docs/screenshot-desktop.png)
 
-<sub>Screenshots are taken by the automated tests with generated test data and without basemap; the live demo
-shows the real data of the City of Hamburg on top of basemap.de.</sub>
+| Phone, portrait | Phone, landscape |
+| --- | --- |
+| ![Live demo on an iPhone in portrait orientation: heatmap of the charging stations](docs/screenshot-phone-portrait.png) | ![Live demo on an iPhone in landscape orientation, with the heatmap panel open](docs/screenshot-phone-landscape.png) |
+
+<sub>Screenshots of the live demo with the real data of the City of Hamburg on top of basemap.de.</sub>
 
 ## Topic
 
@@ -58,6 +61,8 @@ For every rendered map frame, the plugin computes a density grid in screen space
 | "Many" from 5 | "Many" from 25 |
 | --- | --- |
 | ![Heatmap with "many" from 5 features: large red areas](docs/thresholds-2-5.png) | ![Heatmap with "many" from 25 features: only the centre is orange](docs/thresholds-2-25.png) |
+
+<sub>Generated test data without basemap, as used by the automated tests.</sub>
 
 ## Design decisions
 
