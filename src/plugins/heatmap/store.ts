@@ -183,6 +183,8 @@ export const useHeatmapStore = defineStore(`plugins/${PluginId}`, () => {
 		sourceListeners = [
 			layer.on('change:visible', () => {
 				sourceLayerVisible.value = layer.getVisible()
+				// Not left to the watcher of `heatmapShown`, which misses a change back to the same value.
+				updateSourceLayerOpacity()
 			}),
 			source.on('addfeature', scheduleRefresh),
 			source.on('changefeature', scheduleRefresh),
@@ -280,19 +282,17 @@ export const useHeatmapStore = defineStore(`plugins/${PluginId}`, () => {
 		heatmapLayer.setOpacity(value)
 	})
 	/*
-	 * When the user picks another data layer in the plugin, a hidden layer is switched
-	 * on automatically – and switched off again when the user moves on to the next one.
+	 * The data layer chosen in the plugin replaces the previous one: the previous layer is
+	 * switched off (otherwise its features would show as points on top of the new heatmap),
+	 * and a hidden layer is switched on automatically.
 	 */
-	let autoEnabledLayerId: string | null = null
 	watch(layerId, (id, previousId) => {
-		if (autoEnabledLayerId === previousId) {
+		if (previousId && previousId !== id) {
 			setLayerVisibility(previousId, false)
-			autoEnabledLayerId = null
 		}
 		attachSourceLayer(id)
 		if (sourceLayerFound.value && !sourceLayerVisible.value) {
 			showSourceLayer()
-			autoEnabledLayerId = id
 		}
 	})
 

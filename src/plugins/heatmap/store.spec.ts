@@ -102,6 +102,25 @@ describe('heatmap store', () => {
 		expect(reports.getVisible()).toBe(false)
 	})
 
+	it('switches off the previous layer, so that its features do not show on top of the new heatmap', async () => {
+		const stations = createVectorLayer('stations')
+		const reports = createVectorLayer('reports', false)
+		const { store } = setup({ layerId: 'stations', selectableLayerIds: ['reports'] }, [stations, reports])
+
+		store.layerId = 'reports'
+		await nextTick()
+		expect(stations.getVisible()).toBe(false)
+		expect(reports.getVisible()).toBe(true)
+		expect(reports.getOpacity()).toBe(0)
+
+		store.layerId = 'stations'
+		await nextTick()
+		expect(stations.getVisible()).toBe(true)
+		expect(stations.getOpacity()).toBe(0)
+		expect(reports.getVisible()).toBe(false)
+		expect(reports.getOpacity()).toBe(1)
+	})
+
 	it('keeps POLAR\'s layer chooser in sync', async () => {
 		const layerChooser = reactive({ activeMaskIds: ['stations'] })
 		const coreStore = createCoreStore(
@@ -115,7 +134,7 @@ describe('heatmap store', () => {
 
 		store.layerId = 'reports'
 		await nextTick()
-		expect(layerChooser.activeMaskIds).toEqual(['stations', 'reports'])
+		expect(layerChooser.activeMaskIds).toEqual(['reports'])
 	})
 
 	it('keeps "few" below "many"', async () => {
