@@ -246,12 +246,12 @@ Tests carried out by hand on the live demo (<https://preethichikkakalyamanjunath
 
 | Date | Device | Browser | Assistive technology | What was tested | Result |
 | --- | --- | --- | --- | --- | --- |
-| YYYY-MM-DD | MacBook (macOS …) | Chrome … | – | Layout, all panel controls, switching the data layer and the basemap | … |
-| YYYY-MM-DD | MacBook (macOS …) | Chrome … | Keyboard only | Skip link, panning and zooming the map, all panel controls, visible focus | … |
-| YYYY-MM-DD | MacBook (macOS …) | Safari … | VoiceOver | Labels and values of all controls, group "Thresholds", "Heatmap updated" announcement | … |
-| YYYY-MM-DD | iPhone … (iOS …) | Safari | – | Portrait and landscape layout, opening the panel, sliders by touch | … |
-| YYYY-MM-DD | iPhone … (iOS …) | Safari | VoiceOver | Panel controls with swipe gestures, adjusting a slider, announcement | … |
-| YYYY-MM-DD | MacBook (macOS …) | Chrome … (Lighthouse) | – | Accessibility score of the live demo, mode "Mobile" and "Desktop" | … |
+| 2026-12-07 | MacBook (macOS Tahoe 26.2) | Chrome 158 | – | Layout, all panel controls, switching the data layer and the basemap | Everything worked as expected |
+| 2026-12-07 | iPhone 18 Pro | Safari | – | Portrait and landscape layout, opening the panel, sliders by touch | Everything worked as expected |
+| 2026-12-07 | iPhone 18 Pro | Safari | VoiceOver | Panel controls with swipe gestures, adjusting a slider, announcement | Everything worked as expected |
+
+Keyboard operation, axe-core and the Lighthouse accessibility score are checked automatically on every push
+(see [Accessibility testing](#accessibility-testing)).
 
 ## Performance
 
